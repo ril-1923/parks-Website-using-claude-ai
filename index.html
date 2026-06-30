@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildScape Parks — Explore Nature</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest-deep: #1a3a2a;
+      --forest-mid: #2d5c3f;
+      --forest-light: #4a8c5c;
+      --gold: #c9a84c;
+      --cream: #f5f0e8;
+      --bark: #7a5c3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--forest-deep);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(15, 30, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.8; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(15,30,20,0.55) 0%, rgba(15,30,20,0.0) 40%, rgba(15,30,20,0.85) 100%),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 6rem 6rem 5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; opacity: 0.9;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--cream);
+      max-width: 720px;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      margin-top: 1.5rem; max-width: 480px;
+      font-size: 1rem; opacity: 0.75; line-height: 1.7;
+      color: var(--cream);
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--forest-deep);
+      border: none; padding: 0.85rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      display: inline-block;
+    }
+    .btn-gold:hover { transform: translateY(-2px); opacity: 0.9; color: var(--forest-deep); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 1px solid rgba(245,240,232,0.4);
+      padding: 0.85rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); color: var(--cream); }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 2rem 6rem;
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 700; color: var(--gold);
+    }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin-top: 0.25rem; }
+
+    /* ── PARK CARDS ── */
+    .parks-section { padding: 5rem 6rem; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--cream); margin-bottom: 3rem;
+    }
+    .park-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .park-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: transform 0.35s ease;
+    }
+    .park-card:hover { transform: translateY(-6px); }
+    .park-card img {
+      width: 100%; height: 260px; object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      filter: brightness(0.85) saturate(0.9);
+    }
+    .park-card:hover img { transform: scale(1.05); filter: brightness(0.95) saturate(1.1); }
+    .park-card-body {
+      background: rgba(26,58,42,0.95);
+      padding: 1.5rem;
+      border-top: 2px solid var(--gold);
+    }
+    .park-badge {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .park-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--cream);
+    }
+    .park-desc { font-size: 0.85rem; opacity: 0.65; margin-top: 0.4rem; line-height: 1.6; }
+    .park-meta { display: flex; gap: 1rem; margin-top: 1rem; }
+    .park-meta span { font-size: 0.7rem; opacity: 0.5; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ── SEASONAL BANNER ── */
+    .seasonal {
+      margin: 0 6rem 5rem;
+      background: var(--forest-mid);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 3rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem;
+    }
+    .seasonal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--cream);
+    }
+    .seasonal-title em { color: var(--gold); font-style: italic; }
+    .seasonal p { opacity: 0.65; margin-top: 0.75rem; line-height: 1.7; }
+    .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .season-item {
+      background: rgba(15,30,20,0.6);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 1.25rem; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .season-item:hover { border-color: var(--gold); }
+    .season-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .season-item h4 { font-size: 0.85rem; font-weight: 500; color: var(--cream); }
+    .season-item p { font-size: 0.75rem; opacity: 0.55; margin-top: 0.25rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f16;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 3rem 6rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 900; color: var(--gold);
+    }
+    footer p { font-size: 0.75rem; opacity: 0.35; margin-top: 0.25rem; }
+    footer nav a { color: var(--cream); text-decoration: none; font-size: 0.75rem; opacity: 0.45; margin-left: 1.5rem; transition: opacity 0.2s; }
+    footer nav a:hover { opacity: 1; }
+
+    /* ── PAGE TRANSITIONS ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── FADE IN ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.6s 0.3s ease both; }
+
+    /* ========================================
+       PAGE 2 — TRAILS   (earthy amber theme)
+    ======================================== */
+    body.page2 { background: #1e1609; }
+
+    #trails-nav {
+      background: rgba(18,12,4,0.94);
+      border-bottom: 1px solid rgba(230,165,40,0.25);
+    }
+    #trails-nav .nav-logo { color: #e6a528; }
+    #trails-nav .nav-links a:hover,
+    #trails-nav .nav-links a.active { color: #e6a528; }
+
+    .trails-hero {
+      min-height: 80vh;
+      background:
+        linear-gradient(135deg, rgba(18,12,4,0.8) 0%, rgba(18,12,4,0.2) 60%, rgba(18,12,4,0.9) 100%),
+        url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; padding: 8rem 6rem 5rem;
+    }
+    .trails-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1;
+      color: #f5ead0;
+    }
+    .trails-title span { color: #e6a528; display: block; }
+    .trails-sub { max-width: 500px; opacity: 0.65; line-height: 1.7; margin-top: 1rem; color: #f5ead0; }
+
+    .difficulty-tabs {
+      display: flex; gap: 0; margin: 0 6rem 2rem;
+      border-bottom: 1px solid rgba(230,165,40,0.2);
+    }
+    .diff-tab {
+      padding: 0.85rem 2rem; cursor: pointer; background: none; border: none;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(245,234,208,0.45);
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .diff-tab.active, .diff-tab:hover { color: #e6a528; border-bottom-color: #e6a528; }
+
+    .trail-list { padding: 0 6rem 4rem; display: flex; flex-direction: column; gap: 1.5px; }
+    .trail-row {
+      display: grid; grid-template-columns: 80px 1fr 120px 100px 140px;
+      align-items: center; padding: 1.5rem 2rem;
+      background: rgba(35,24,8,0.6);
+      border: 1px solid rgba(230,165,40,0.08);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .trail-row:hover { background: rgba(55,38,12,0.8); border-color: rgba(230,165,40,0.3); }
+    .trail-num {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: rgba(230,165,40,0.3); font-weight: 700;
+    }
+    .trail-name { font-size: 1rem; font-weight: 500; color: #f5ead0; }
+    .trail-name small { display: block; font-size: 0.75rem; opacity: 0.45; margin-top: 0.2rem; font-weight: 400; }
+    .trail-dist { text-align: center; }
+    .trail-dist .val { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #e6a528; font-weight: 700; }
+    .trail-dist .unit { font-size: 0.65rem; opacity: 0.45; text-transform: uppercase; letter-spacing: 0.15em; }
+    .diff-pill {
+      text-align: center; padding: 0.3rem 0.9rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      border-radius: 2px; font-weight: 500;
+    }
+    .diff-easy   { background: rgba(60,140,70,0.2); color: #7dd88a; border: 1px solid rgba(60,140,70,0.35); }
+    .diff-mod    { background: rgba(230,165,40,0.15); color: #e6a528; border: 1px solid rgba(230,165,40,0.35); }
+    .diff-hard   { background: rgba(200,65,50,0.15); color: #f07464; border: 1px solid rgba(200,65,50,0.3); }
+    .diff-expert { background: rgba(150,50,200,0.15); color: #c87eff; border: 1px solid rgba(150,50,200,0.3); }
+    .trail-cta {
+      text-align: right; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(230,165,40,0.5); transition: color 0.2s;
+    }
+    .trail-row:hover .trail-cta { color: #e6a528; }
+
+    .elevation-section {
+      margin: 0 6rem 5rem;
+      background: rgba(35,24,8,0.6);
+      border: 1px solid rgba(230,165,40,0.15);
+      padding: 3rem;
+    }
+    .elev-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: #f5ead0; margin-bottom: 2rem;
+    }
+    .elev-chart { height: 120px; position: relative; overflow: hidden; }
+    .elev-chart svg { width: 100%; height: 100%; }
+
+    /* ========================================
+       PAGE 3 — WILDLIFE   (deep indigo/night theme)
+    ======================================== */
+    body.page3 { background: #090d1a; }
+
+    #wildlife-nav {
+      background: rgba(6,9,20,0.95);
+      border-bottom: 1px solid rgba(100,160,255,0.15);
+    }
+    #wildlife-nav .nav-logo { color: #7eb8f7; }
+    #wildlife-nav .nav-links a:hover,
+    #wildlife-nav .nav-links a.active { color: #7eb8f7; }
+
+    .wildlife-hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(20,40,100,0.6) 0%, transparent 60%),
+        linear-gradient(to bottom, #090d1a 0%, rgba(9,13,26,0) 30%, rgba(9,13,26,0.9) 100%),
+        url('https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 6rem 5rem; position: relative;
+    }
+    .wildlife-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: #7eb8f7; margin-bottom: 1rem; opacity: 0.85;
+    }
+    .wildlife-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 900;
+      color: #e8eeff; line-height: 1.08; max-width: 700px;
+    }
+    .wildlife-title em { color: #7eb8f7; font-style: italic; }
+    .wildlife-sub { max-width: 460px; opacity: 0.55; margin-top: 1.25rem; line-height: 1.7; color: #e8eeff; }
+
+    .species-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0 0 4rem; }
+    .species-card {
+      position: relative; overflow: hidden;
+      cursor: pointer; background: #0d1124;
+    }
+    .species-card img {
+      width: 100%; height: 280px; object-fit: cover;
+      display: block; opacity: 0.7;
+      transition: opacity 0.4s, transform 0.5s;
+      filter: saturate(0.6);
+    }
+    .species-card:hover img { opacity: 0.9; transform: scale(1.06); filter: saturate(1); }
+    .species-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(9,13,26,0.95) 0%, transparent 100%);
+      padding: 3rem 1.5rem 1.5rem;
+    }
+    .species-class { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: #7eb8f7; margin-bottom: 0.3rem; }
+    .species-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #e8eeff; font-weight: 700; }
+    .species-latin { font-size: 0.72rem; font-style: italic; opacity: 0.4; color: #e8eeff; }
+    .species-status {
+      display: inline-block; margin-top: 0.5rem;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border-radius: 2px;
+    }
+    .status-lc { background: rgba(60,140,70,0.2); color: #7dd88a; }
+    .status-nt { background: rgba(100,160,255,0.15); color: #7eb8f7; }
+    .status-vu { background: rgba(230,165,40,0.15); color: #e6a528; }
+    .status-en { background: rgba(200,65,50,0.15); color: #f07464; }
+
+    .observation-section {
+      padding: 0 6rem 5rem;
+      display: grid; grid-template-columns: 1fr 2fr; gap: 3rem;
+    }
+    .obs-sidebar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: #e8eeff; margin-bottom: 1.5rem;
+    }
+    .obs-sidebar p { font-size: 0.85rem; opacity: 0.55; line-height: 1.7; color: #e8eeff; margin-bottom: 1.5rem; }
+    .obs-tip {
+      background: rgba(20,30,60,0.7);
+      border-left: 3px solid #7eb8f7;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .obs-tip h5 { font-size: 0.8rem; font-weight: 500; color: #7eb8f7; }
+    .obs-tip p { font-size: 0.75rem; opacity: 0.55; margin: 0.25rem 0 0; color: #e8eeff; }
+    .encounter-log { display: flex; flex-direction: column; gap: 0; }
+    .encounter-row {
+      display: grid; grid-template-columns: 80px 1fr 130px 90px;
+      align-items: center; padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(100,160,255,0.08);
+      transition: background 0.2s;
+    }
+    .encounter-row:hover { background: rgba(20,40,90,0.35); }
+    .enc-time { font-size: 0.75rem; opacity: 0.35; color: #e8eeff; font-variant-numeric: tabular-nums; }
+    .enc-animal { font-size: 0.9rem; font-weight: 500; color: #e8eeff; }
+    .enc-animal small { display: block; font-size: 0.7rem; opacity: 0.45; font-weight: 400; }
+    .enc-loc { font-size: 0.75rem; opacity: 0.4; color: #7eb8f7; }
+    .enc-count { text-align: right; }
+    .enc-count .num { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #7eb8f7; font-weight: 700; }
+    .enc-count small { display: block; font-size: 0.6rem; opacity: 0.35; color: #e8eeff; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hero, .parks-section, .seasonal, footer, .trails-hero, .trail-list,
+      .difficulty-tabs, .elevation-section, .wildlife-hero, .observation-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .stats-strip { grid-template-columns: repeat(2,1fr); padding: 1.5rem; }
+      .park-grid, .species-grid { grid-template-columns: 1fr; }
+      .seasonal { grid-template-columns: 1fr; margin: 0 1.5rem 3rem; }
+      .trail-row { grid-template-columns: 1fr; gap: 0.5rem; }
+      .observation-section { grid-template-columns: 1fr; padding-left: 1.5rem; padding-right: 1.5rem; }
+      .encounter-row { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1: EXPLORE  (Deep Forest Green)
+══════════════════════════════════════════ -->
+<div id="page-explore" class="page active">
+
+  <nav id="explore-nav">
+    <a class="nav-logo" href="#" onclick="showPage('explore')">WildScape</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('explore')">Explore</a></li>
+      <li><a href="#" onclick="showPage('trails')">Trails</a></li>
+      <li><a href="#" onclick="showPage('wildlife')">Wildlife</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero fade-up">
+    <p class="hero-eyebrow">Discover the wild</p>
+    <h1 class="hero-title">Where forests <em>breathe</em> and rivers sing</h1>
+    <p class="hero-sub">Step into landscapes shaped by millennia — ancient groves, granite peaks, and rivers that run crystal-clear to the sea.</p>
+    <div class="hero-cta">
+      <a class="btn-gold" href="#" onclick="showPage('trails')">Explore Trails</a>
+      <a class="btn-outline" href="#" onclick="showPage('wildlife')">View Wildlife</a>
+    </div>
+  </div>
+
+  <div class="stats-strip fade-up-2">
+    <div class="stat-item">
+      <div class="stat-num">214</div>
+      <div class="stat-label">Sq Miles Protected</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">87</div>
+      <div class="stat-label">Marked Trails</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">340+</div>
+      <div class="stat-label">Wildlife Species</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Visitor Centres</div>
+    </div>
+  </div>
+
+  <section class="parks-section">
+    <p class="section-tag">Featured Parks</p>
+    <h2 class="section-title">Landscapes worth the journey</h2>
+    <div class="park-grid">
+      <div class="park-card">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80" alt="Verdant Valley" />
+        <div class="park-card-body">
+          <p class="park-badge">National Park · Open year-round</p>
+          <h3 class="park-name">Verdant Valley</h3>
+          <p class="park-desc">Ancient redwoods tower over mossy fern-floored paths, with the Mercer River carving silver threads below.</p>
+          <div class="park-meta">
+            <span>32 trails</span>
+            <span>·</span>
+            <span>12 sq mi</span>
+            <span>·</span>
+            <span>Campsite available</span>
+          </div>
+        </div>
+      </div>
+      <div class="park-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Glacier Summit" />
+        <div class="park-card-body">
+          <p class="park-badge">Alpine Reserve · Summer only</p>
+          <h3 class="park-name">Glacier Summit</h3>
+          <p class="park-desc">Jagged peaks crowned in glacial ice, home to alpine meadows that burst with wildflowers in late July.</p>
+          <div class="park-meta">
+            <span>18 trails</span>
+            <span>·</span>
+            <span>28 sq mi</span>
+            <span>·</span>
+            <span>Technical routes</span>
+          </div>
+        </div>
+      </div>
+      <div class="park-card">
+        <img src="https://images.unsplash.com/photo-1682686580391-615b1f28e5ee?w=600&q=80" alt="Ember Gorge" />
+        <div class="park-card-body">
+          <p class="park-badge">Desert Preserve · Cool season best</p>
+          <h3 class="park-name">Ember Gorge</h3>
+          <p class="park-desc">Red sandstone walls glow at dusk. Slot canyons, natural arches, and starfields that stagger the imagination.</p>
+          <div class="park-meta">
+            <span>24 trails</span>
+            <span>·</span>
+            <span>19 sq mi</span>
+            <span>·</span>
+            <span>Flash flood aware</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seasonal">
+    <div>
+      <h2 class="seasonal-title">Plan your <em>perfect</em> season</h2>
+      <p>Each season brings its own wonder — from spring snowmelt rushing through valleys to the fiery ochre of autumn slopes.</p>
+      <a class="btn-gold" href="#" style="margin-top:1.5rem" onclick="showPage('trails')">See All Trails</a>
+    </div>
+    <div class="season-grid">
+      <div class="season-item"><div class="season-icon">🌸</div><h4>Spring</h4><p>Wildflowers & migrating birds</p></div>
+      <div class="season-item"><div class="season-icon">☀️</div><h4>Summer</h4><p>Alpine hikes & river swims</p></div>
+      <div class="season-item"><div class="season-icon">🍂</div><h4>Autumn</h4><p>Foliage & elk rut season</p></div>
+      <div class="season-item"><div class="season-icon">❄️</div><h4>Winter</h4><p>Snowshoe & night skies</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="logo">WildScape</div>
+      <p>© 2026 WildScape Parks. Protecting nature since 1974.</p>
+    </div>
+    <nav>
+      <a href="#" onclick="showPage('explore')">Explore</a>
+      <a href="#" onclick="showPage('trails')">Trails</a>
+      <a href="#" onclick="showPage('wildlife')">Wildlife</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2: TRAILS  (Warm Amber / Earth)
+══════════════════════════════════════════ -->
+<div id="page-trails" class="page">
+
+  <nav id="trails-nav" style="position:fixed;top:0;width:100%;z-index:999;backdrop-filter:blur(10px);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a class="nav-logo" href="#" onclick="showPage('explore')" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#e6a528;letter-spacing:0.05em;text-decoration:none;">WildScape</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('explore')">Explore</a></li>
+      <li><a href="#" class="active" onclick="showPage('trails')" style="color:#e6a528;">Trails</a></li>
+      <li><a href="#" onclick="showPage('wildlife')">Wildlife</a></li>
+    </ul>
+  </nav>
+
+  <div class="trails-hero">
+    <div>
+      <p class="hero-eyebrow" style="color:#e6a528;">87 marked routes</p>
+      <h1 class="trails-title">
+        Follow the path<span>into the unknown</span>
+      </h1>
+      <p class="trails-sub" style="color:#f5ead0;">From gentle riverside strolls to demanding ridge traverses — every trail is a story waiting to be walked.</p>
+      <a class="btn-gold" href="#" style="margin-top:2rem;background:#e6a528;padding:0.85rem 2.2rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:#1e1609;display:inline-block;">Download Trail Map</a>
+    </div>
+  </div>
+
+  <div class="difficulty-tabs">
+    <button class="diff-tab active" onclick="filterTrails('all',this)">All Trails</button>
+    <button class="diff-tab" onclick="filterTrails('easy',this)">Easy</button>
+    <button class="diff-tab" onclick="filterTrails('moderate',this)">Moderate</button>
+    <button class="diff-tab" onclick="filterTrails('hard',this)">Strenuous</button>
+    <button class="diff-tab" onclick="filterTrails('expert',this)">Expert</button>
+  </div>
+
+  <div class="trail-list" id="trail-list">
+    <!-- Injected by JS -->
+  </div>
+
+  <div class="elevation-section" style="margin:0 6rem 5rem;">
+    <h3 class="elev-title">Elevation Profile — Ridgeline Loop</h3>
+    <div class="elev-chart">
+      <svg viewBox="0 0 900 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="elevGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#e6a528;stop-opacity:0.35"/>
+            <stop offset="100%" style="stop-color:#e6a528;stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,110 L50,105 L120,90 L200,72 L280,55 L340,42 L400,30 L450,22 L510,18 L560,25 L620,38 L680,52 L730,65 L790,80 L850,92 L900,100 L900,120 L0,120 Z"
+              fill="url(#elevGrad)"/>
+        <path d="M0,110 L50,105 L120,90 L200,72 L280,55 L340,42 L400,30 L450,22 L510,18 L560,25 L620,38 L680,52 L730,65 L790,80 L850,92 L900,100"
+              fill="none" stroke="#e6a528" stroke-width="2"/>
+        <circle cx="510" cy="18" r="5" fill="#e6a528"/>
+        <text x="510" y="12" text-anchor="middle" fill="#f5ead0" font-size="9" font-family="DM Sans">Summit 3,840m</text>
+      </svg>
+    </div>
+  </div>
+
+  <footer style="background:#100c03;border-top:1px solid rgba(230,165,40,0.15);padding:3rem 6rem 2rem;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:#e6a528;">WildScape</div>
+      <p style="font-size:0.75rem;opacity:0.35;color:#f5ead0;margin-top:0.25rem;">© 2026 WildScape Parks.</p>
+    </div>
+    <nav>
+      <a href="#" onclick="showPage('explore')" style="color:#f5ead0;text-decoration:none;font-size:0.75rem;opacity:0.45;margin-left:1.5rem;">Explore</a>
+      <a href="#" onclick="showPage('trails')" style="color:#e6a528;text-decoration:none;font-size:0.75rem;opacity:1;margin-left:1.5rem;">Trails</a>
+      <a href="#" onclick="showPage('wildlife')" style="color:#f5ead0;text-decoration:none;font-size:0.75rem;opacity:0.45;margin-left:1.5rem;">Wildlife</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3: WILDLIFE  (Midnight Blue / Night)
+══════════════════════════════════════════ -->
+<div id="page-wildlife" class="page">
+
+  <nav id="wildlife-nav" style="position:fixed;top:0;width:100%;z-index:999;backdrop-filter:blur(12px);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="#" onclick="showPage('explore')" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#7eb8f7;letter-spacing:0.05em;text-decoration:none;">WildScape</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('explore')">Explore</a></li>
+      <li><a href="#" onclick="showPage('trails')">Trails</a></li>
+      <li><a href="#" class="active" onclick="showPage('wildlife')" style="color:#7eb8f7;">Wildlife</a></li>
+    </ul>
+  </nav>
+
+  <div class="wildlife-hero">
+    <p class="wildlife-eyebrow">340 species documented</p>
+    <h1 class="wildlife-title">Nature's <em>hidden cast</em> revealed</h1>
+    <p class="wildlife-sub">Beneath the canopy and beyond the treeline, thousands of creatures share this land — if you know when and where to look.</p>
+    <a class="btn-gold" href="#" style="margin-top:2rem;background:#7eb8f7;padding:0.85rem 2.2rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:#090d1a;display:inline-block;">Start a Sighting Log</a>
+  </div>
+
+  <div class="species-grid" style="padding: 0 0 0;">
+    <div class="species-card">
+      <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=500&q=80" alt="Red Fox" />
+      <div class="species-overlay">
+        <p class="species-class">Mammal</p>
+        <h3 class="species-name">Red Fox</h3>
+        <p class="species-latin">Vulpes vulpes</p>
+        <span class="species-status status-lc">Least Concern</span>
+      </div>
+    </div>
+    <div class="species-card">
+      <img src="https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=500&q=80" alt="Great Horned Owl" />
+      <div class="species-overlay">
+        <p class="species-class">Bird</p>
+        <h3 class="species-name">Great Horned Owl</h3>
+        <p class="species-latin">Bubo virginianus</p>
+        <span class="species-status status-lc">Least Concern</span>
+      </div>
+    </div>
+    <div class="species-card">
+      <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=500&q=80" alt="Black Bear" />
+      <div class="species-overlay">
+        <p class="species-class">Mammal</p>
+        <h3 class="species-name">Black Bear</h3>
+        <p class="species-latin">Ursus americanus</p>
+        <span class="species-status status-lc">Least Concern</span>
+      </div>
+    </div>
+    <div class="species-card">
+      <img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=500&q=80" alt="Mountain Lion" />
+      <div class="species-overlay">
+        <p class="species-class">Mammal</p>
+        <h3 class="species-name">Mountain Lion</h3>
+        <p class="species-latin">Puma concolor</p>
+        <span class="species-status status-nt">Near Threatened</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="observation-section">
+    <aside class="obs-sidebar">
+      <h3>Observation Tips</h3>
+      <p>Patient, quiet observation at dawn and dusk yields the most sightings. Position yourself downwind and keep movement slow.</p>
+      <div class="obs-tip">
+        <h5>Dawn watch · 05:30–07:30</h5>
+        <p>Peak activity for deer, fox, and most songbirds near water sources.</p>
+      </div>
+      <div class="obs-tip">
+        <h5>Dusk patrol · 18:00–20:30</h5>
+        <p>Owls begin hunting. Bats emerge from cave colonies near the eastern ridge.</p>
+      </div>
+      <div class="obs-tip">
+        <h5>Night sky · 22:00+</h5>
+        <p>Designated dark-sky zones in sectors 4 and 7 offer zero light pollution.</p>
+      </div>
+    </aside>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#e8eeff;margin-bottom:1.5rem;">Recent Sightings Log</h3>
+      <div class="encounter-log" id="encounter-log">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#040710;border-top:1px solid rgba(100,160,255,0.1);padding:3rem 6rem 2rem;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:#7eb8f7;">WildScape</div>
+      <p style="font-size:0.75rem;opacity:0.35;color:#e8eeff;margin-top:0.25rem;">© 2026 WildScape Parks.</p>
+    </div>
+    <nav>
+      <a href="#" onclick="showPage('explore')" style="color:#e8eeff;text-decoration:none;font-size:0.75rem;opacity:0.45;margin-left:1.5rem;">Explore</a>
+      <a href="#" onclick="showPage('trails')" style="color:#e8eeff;text-decoration:none;font-size:0.75rem;opacity:0.45;margin-left:1.5rem;">Trails</a>
+      <a href="#" onclick="showPage('wildlife')" style="color:#7eb8f7;text-decoration:none;font-size:0.75rem;opacity:1;margin-left:1.5rem;">Wildlife</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── PAGE SWITCHER ── */
+  const pages = ['explore','trails','wildlife'];
+  function showPage(id) {
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('active');
+      document.body.className = '';
+    });
+    document.getElementById('page-' + id).classList.add('active');
+    if (id !== 'explore') document.body.classList.add('page' + (pages.indexOf(id) + 1));
+    window.scrollTo(0, 0);
+  }
+
+  /* ── TRAIL DATA ── */
+  const trails = [
+    { num:'01', name:'Ridgeline Loop', region:'Verdant Valley', dist:14.2, elev:'+820m', diff:'hard',   tag:'Strenuous' },
+    { num:'02', name:'Fern Creek Stroll', region:'Verdant Valley', dist:3.8, elev:'+110m', diff:'easy',   tag:'Easy' },
+    { num:'03', name:'Granite Spine',  region:'Glacier Summit', dist:22.5, elev:'+2,100m', diff:'expert', tag:'Expert' },
+    { num:'04', name:'Meadow Circuit', region:'Glacier Summit', dist:6.1,  elev:'+320m', diff:'mod',    tag:'Moderate' },
+    { num:'05', name:'Canyon Narrows', region:'Ember Gorge',   dist:9.4,  elev:'+540m', diff:'hard',   tag:'Strenuous' },
+    { num:'06', name:'Sunset Arch',   region:'Ember Gorge',   dist:4.2,  elev:'+200m', diff:'easy',   tag:'Easy' },
+    { num:'07', name:'Summit Pinnacle', region:'Glacier Summit', dist:18.0, elev:'+1,650m', diff:'expert', tag:'Expert' },
+    { num:'08', name:'Riverside Ramble', region:'Verdant Valley', dist:5.5, elev:'+80m', diff:'easy',   tag:'Easy' },
+    { num:'09', name:'Fire Lookout',  region:'Ember Gorge',   dist:11.3, elev:'+760m', diff:'mod',    tag:'Moderate' },
+  ];
+
+  function renderTrails(filter) {
+    const list = document.getElementById('trail-list');
+    const data = filter === 'all' ? trails : trails.filter(t => t.diff === filter);
+    list.innerHTML = data.map(t => `
+      <div class="trail-row" data-diff="${t.diff}">
+        <div class="trail-num">${t.num}</div>
+        <div class="trail-name">${t.name}<small>${t.region}</small></div>
+        <div class="trail-dist">
+          <div class="val">${t.dist}</div>
+          <div class="unit">km · ${t.elev}</div>
+        </div>
+        <div>
+          <span class="diff-pill diff-${t.diff}">${t.tag}</span>
+        </div>
+        <div class="trail-cta">View trail →</div>
+      </div>
+    `).join('');
+  }
+
+  function filterTrails(filter, btn) {
+    document.querySelectorAll('.diff-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTrails(filter);
+  }
+
+  renderTrails('all');
+
+  /* ── SIGHTINGS LOG ── */
+  const sightings = [
+    { time:'06:14', animal:'Red Fox', note:'Pair with cubs', loc:'Sector 3 — Fernwood', count:3 },
+    { time:'06:52', animal:'Whitetail Deer', note:'Grazing at dawn', loc:'Meadow Clearing East', count:7 },
+    { time:'08:31', animal:'Bald Eagle', note:'Nesting flight', loc:'Ridgeline Overlook', count:2 },
+    { time:'11:05', animal:'River Otter', note:'Feeding in stream', loc:'Mercer River Bend', count:4 },
+    { time:'14:20', animal:'Black Bear', note:'Juvenile foraging', loc:'Sector 6 — Blueberry Ridge', count:1 },
+    { time:'17:44', animal:'Great Horned Owl', note:'Territorial call', loc:'Pine Grove North', count:1 },
+    { time:'19:30', animal:'Elk Herd', note:'Seasonal migration', loc:'Valley Floor Trail', count:22 },
+    { time:'21:05', animal:'Little Brown Bat', note:'Cave emergence', loc:'Eastern Limestone Caves', count:'150+' },
+  ];
+
+  const logEl = document.getElementById('encounter-log');
+  logEl.innerHTML = sightings.map(s => `
+    <div class="encounter-row">
+      <div class="enc-time">${s.time}</div>
+      <div class="enc-animal">${s.animal}<small>${s.note}</small></div>
+      <div class="enc-loc">${s.loc}</div>
+      <div class="enc-count"><span class="num">${s.count}</span><small>sighted</small></div>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>
